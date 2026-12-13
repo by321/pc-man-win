@@ -1,0 +1,513 @@
+{
+ "version": 1,
+ "notes": {
+  "maze": "rows_data are maze rows 0-28 (30 cells each, row-major: index = row*30+col). 'tail' is the 17-cell partial row 29. 'before' are the 30 cells preceding the array (index -30..-1) and 'after' the 30 cells following it (index 887..916); the game reads them when entities step off the ends in the tunnel column.",
+  "coordinates": "y,x are half-cells (4x4 px). cell = (y>>1, x>>1). scr_off = 160*y + x + 0x1ECC.",
+  "sprite_box_px": "16x14 box, top-left pixel = (4*x + 48, 4*y - 7)."
+ },
+ "maze": {
+  "cols": 30,
+  "rows": 29,
+  "rows_data": [
+   "000000000000000010000000000000",
+   "022220032220000010000022222322",
+   "020020020020000010000020020002",
+   "020022220020000010000020020002",
+   "020020000020000010000020020002",
+   "020020000020000010000020020002",
+   "020022222222222222222222222222",
+   "020000020020000010000000020002",
+   "020000020020000010000000020002",
+   "020022220021111111110022220002",
+   "020020020020010000010020020002",
+   "022220022220010000011120022222",
+   "020000010000010000010000020000",
+   "020000010000010000010000020000",
+   "022220022220010000011120022222",
+   "020020020020010000010020020002",
+   "020022220021111111110022220002",
+   "020000020020000010000000020002",
+   "020000020020000010000000020002",
+   "020022222222222222222222222222",
+   "020020000020000010000020020002",
+   "020020000020000010000020020002",
+   "020022220020000010000020020002",
+   "020020020020000010000020020002",
+   "022220032220000010000022222322",
+   "000000000000000010000000000000",
+   "000000000000000010000000000000",
+   "000000000000000010000000000000",
+   "000000000000000010000000000000"
+  ],
+  "tail": "00000000000000001",
+  "before": "000000000000000010000000000000",
+  "after": "000000000000000010000000000000",
+  "cell_codes": {
+   "0": "wall",
+   "1": "path",
+   "2": "dot",
+   "3": "power pellet"
+  }
+ },
+ "dots_total": 230,
+ "dots_only": 226,
+ "pellets": [
+  {
+   "row": 1,
+   "col": 7,
+   "y": 2,
+   "x": 14
+  },
+  {
+   "row": 1,
+   "col": 27,
+   "y": 2,
+   "x": 54
+  },
+  {
+   "row": 24,
+   "col": 7,
+   "y": 48,
+   "x": 14
+  },
+  {
+   "row": 24,
+   "col": 27,
+   "y": 48,
+   "x": 54
+  }
+ ],
+ "direction": {
+  "names": [
+   "up",
+   "down",
+   "left",
+   "right"
+  ],
+  "maze_delta": [
+   -30,
+   30,
+   -1,
+   1
+  ],
+  "scr_off_delta": [
+   -160,
+   160,
+   -1,
+   1
+  ]
+ },
+ "wrap": {
+  "y_period": 58,
+  "scr_off_adjust": 9280
+ },
+ "level_table": [
+  {
+   "level": 1,
+   "fright_ticks": 200,
+   "chase_weight": 12,
+   "release_threshold": 8192
+  },
+  {
+   "level": 2,
+   "fright_ticks": 120,
+   "chase_weight": 28,
+   "release_threshold": 8192
+  },
+  {
+   "level": 3,
+   "fright_ticks": 150,
+   "chase_weight": 28,
+   "release_threshold": 10240
+  },
+  {
+   "level": 4,
+   "fright_ticks": 90,
+   "chase_weight": 28,
+   "release_threshold": 10240
+  },
+  {
+   "level": 5,
+   "fright_ticks": 120,
+   "chase_weight": 60,
+   "release_threshold": 16384
+  },
+  {
+   "level": 6,
+   "fright_ticks": 60,
+   "chase_weight": 60,
+   "release_threshold": 16384
+  },
+  {
+   "level": 7,
+   "fright_ticks": 60,
+   "chase_weight": 60,
+   "release_threshold": 16384
+  },
+  {
+   "level": 8,
+   "fright_ticks": 30,
+   "chase_weight": 60,
+   "release_threshold": 20480
+  },
+  {
+   "level": 9,
+   "fright_ticks": 10,
+   "chase_weight": 60,
+   "release_threshold": 32768
+  },
+  {
+   "level": 10,
+   "fright_ticks": 20,
+   "chase_weight": 60,
+   "release_threshold": 32768
+  },
+  {
+   "level": 11,
+   "fright_ticks": 5,
+   "chase_weight": 60,
+   "release_threshold": 32768
+  },
+  {
+   "level": 12,
+   "fright_ticks": 5,
+   "chase_weight": 60,
+   "release_threshold": 65535
+  }
+ ],
+ "max_level": 12,
+ "fruit": {
+  "spawn_dots_left": [
+   170,
+   80
+  ],
+  "visible_ticks": 135,
+  "popup_ticks": 60,
+  "position_yx": [
+   25,
+   26
+  ],
+  "position_scr_off": 11910,
+  "table": [
+   {
+    "index": 0,
+    "digits": [
+     0,
+     1,
+     5
+    ],
+    "points": 150
+   },
+   {
+    "index": 1,
+    "digits": [
+     0,
+     3,
+     0
+    ],
+    "points": 300
+   },
+   {
+    "index": 2,
+    "digits": [
+     0,
+     6,
+     0
+    ],
+    "points": 600
+   },
+   {
+    "index": 3,
+    "digits": [
+     1,
+     0,
+     0
+    ],
+    "points": 1000
+   },
+   {
+    "index": 4,
+    "digits": [
+     1,
+     5,
+     0
+    ],
+    "points": 1500
+   },
+   {
+    "index": 5,
+    "digits": [
+     2,
+     5,
+     0
+    ],
+    "points": 2500
+   },
+   {
+    "index": 6,
+    "digits": [
+     4,
+     0,
+     0
+    ],
+    "points": 4000
+   },
+   {
+    "index": 7,
+    "digits": [
+     6,
+     0,
+     0
+    ],
+    "points": 6000
+   }
+  ],
+  "level_mapping": "index = level-1 for levels 1..8; for level >= 9 a random index (rand16 >> 13, i.e. 0..7)"
+ },
+ "ghost_points": {
+  "digits_at_hundreds": [
+   2,
+   4,
+   8,
+   16
+  ],
+  "points": [
+   200,
+   400,
+   800,
+   1600
+  ]
+ },
+ "entity_start": [
+  {
+   "id": 0,
+   "name": "pacman",
+   "dir": 0,
+   "scr_off": 11898,
+   "y": 25,
+   "x": 14,
+   "mode": 0,
+   "state": 0,
+   "height": 14,
+   "start_box_yx_from_scr_off": [
+    25,
+    14
+   ]
+  },
+  {
+   "id": 1,
+   "name": "ghost1",
+   "dir": 2,
+   "scr_off": 12397,
+   "y": 26,
+   "x": 38,
+   "mode": 4,
+   "state": 0,
+   "height": 14,
+   "start_box_yx_from_scr_off": [
+    28,
+    33
+   ]
+  },
+  {
+   "id": 2,
+   "name": "ghost2",
+   "dir": 3,
+   "scr_off": 11915,
+   "y": 26,
+   "x": 38,
+   "mode": 4,
+   "state": 0,
+   "height": 14,
+   "start_box_yx_from_scr_off": [
+    25,
+    31
+   ]
+  },
+  {
+   "id": 3,
+   "name": "ghost3",
+   "dir": 0,
+   "scr_off": 11922,
+   "y": 25,
+   "x": 38,
+   "mode": 0,
+   "state": 0,
+   "height": 14,
+   "start_box_yx_from_scr_off": [
+    25,
+    38
+   ]
+  },
+  {
+   "id": 4,
+   "name": "ghost4",
+   "dir": 2,
+   "scr_off": 11437,
+   "y": 26,
+   "x": 38,
+   "mode": 4,
+   "state": 0,
+   "height": 14,
+   "start_box_yx_from_scr_off": [
+    22,
+    33
+   ]
+  }
+ ],
+ "house": {
+  "door_scr_off": 11922,
+  "door_yx": [
+   25,
+   38
+  ],
+  "exit_cell_yx": [
+   25,
+   38
+  ],
+  "eyes_home_yx": [
+   26,
+   38
+  ],
+  "ghosts": [
+   {
+    "ghost": 1,
+    "bounce_y": 28,
+    "bounce_x_left": 30,
+    "bounce_x_right": 34,
+    "reentry_yx": [
+     28,
+     30
+    ],
+    "left_scr_off": 12394,
+    "right_scr_off": 12398
+   },
+   {
+    "ghost": 2,
+    "bounce_y": 25,
+    "bounce_x_left": 30,
+    "bounce_x_right": 34,
+    "reentry_yx": [
+     25,
+     30
+    ],
+    "left_scr_off": 11914,
+    "right_scr_off": 11918
+   },
+   {
+    "ghost": 3,
+    "bounce_y": 25,
+    "bounce_x_left": 30,
+    "bounce_x_right": 34,
+    "reentry_yx": [
+     25,
+     30
+    ],
+    "left_scr_off": 11914,
+    "right_scr_off": 11918
+   },
+   {
+    "ghost": 4,
+    "bounce_y": 22,
+    "bounce_x_left": 30,
+    "bounce_x_right": 34,
+    "reentry_yx": [
+     22,
+     30
+    ],
+    "left_scr_off": 11434,
+    "right_scr_off": 11438
+   }
+  ]
+ },
+ "timing": {
+  "tick_rate_hz": 18.206512451171875,
+  "note": "XT-like durations from spec section 13 (ticks of 54.9 ms)",
+  "ready_ticks": 23,
+  "round_end_pause_ticks": 10,
+  "death_anim_ticks": 34,
+  "level_clear_flash_ticks": 48,
+  "level_clear_flash_steps": 7,
+  "ghost_eaten_freeze_ticks": 9
+ },
+ "constants": {
+  "initial_lives": 3,
+  "fright_flash_threshold_ticks": 70,
+  "pellet_blink_period": 14,
+  "pellet_visible_when_blink_at_least": 8,
+  "ghost_feet_toggle_every_ticks": 2,
+  "extra_life_score_units": 1000,
+  "dot_units": 1,
+  "pellet_extra_units": 4,
+  "collision_distance_half_cells": 2,
+  "initial_rng_seed": 0,
+  "rng_multiplier": 39133,
+  "rng_increment": 54767
+ },
+ "hud": {
+  "note": "pixel positions in the 320x200 screen; digit glyphs are 8x8, leading zeros blank",
+  "score_label_xy": [
+   8,
+   8
+  ],
+  "score_digits_xy": [
+   0,
+   16
+  ],
+  "score_digit_count": 5,
+  "score_zero_xy": [
+   40,
+   16
+  ],
+  "high_label_xy": [
+   0,
+   40
+  ],
+  "high_digits_xy": [
+   0,
+   64
+  ],
+  "high_zero_xy": [
+   40,
+   64
+  ],
+  "lives_icons": {
+   "x": 300,
+   "first_y": 182,
+   "step_y": -16,
+   "count": "lives-1"
+  },
+  "level_icons": {
+   "x": 36,
+   "first_y": 186,
+   "step_y": -16,
+   "max": 8,
+   "sprite": "fruit strip frame (i)"
+  },
+  "ready_xy": [
+   156,
+   76
+  ],
+  "fruit_points_popup_xy": [
+   152,
+   88
+  ],
+  "ghost_points_popup": "drawn at Pac-Man's position, overwriting his sprite (seen in play; the exact offset was not traced)",
+  "background_xy": [
+   52,
+   0
+  ],
+  "maze_tile_origin": {
+   "x": "8*col+52",
+   "y": "8*row-4",
+   "rows": [
+    1,
+    24
+   ],
+   "cols": [
+    1,
+    29
+   ]
+  }
+ }
+}

@@ -1,0 +1,391 @@
+{
+ "version": 3,
+ "sheet": {
+  "file": "sprites.bmp",
+  "width": 272,
+  "height": 329,
+  "bits_per_pixel": 8,
+  "planes": 1,
+  "compression": "none (BI_RGB)",
+  "note": "Uncompressed 8-bit BMP, bottom-up, with a full 256-entry palette (entries 0-3 are CGA palette 0, the rest black). Pixel value = palette index. The game uses this palette as it is; edit the palette or the pixels freely."
+ },
+ "palettes": {
+  "cga0": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    85,
+    255,
+    85
+   ],
+   [
+    255,
+    85,
+    85
+   ],
+   [
+    255,
+    255,
+    85
+   ]
+  ],
+  "cga1_flash": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    85,
+    255,
+    255
+   ],
+   [
+    255,
+    85,
+    255
+   ],
+   [
+    255,
+    255,
+    255
+   ]
+  ]
+ },
+ "notes": "Every image starts at x = multiple of 4 in the sheet (so does every frame). x,y is the top-left pixel of the first frame; frames are laid out horizontally, so frame i is at (x + i*frame_width, y). Index 0 is transparent where transparent_index is 0.",
+ "assets": [
+  {
+   "name": "pacman",
+   "width": 256,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 16,
+   "frame_order": "frame = direction*4 + phase; directions 0 up,1 down,2 left,3 right; phase 0..3 (phase 2 is the closed disc)",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 0,
+   "y": 257
+  },
+  {
+   "name": "life_icon",
+   "width": 16,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 1,
+   "frame_order": "single image (Pac-Man frame 9, facing left)",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 256,
+   "y": 0
+  },
+  {
+   "name": "ghost1",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 0,
+   "x": 0,
+   "y": 271
+  },
+  {
+   "name": "ghost2",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 1,
+   "x": 128,
+   "y": 271
+  },
+  {
+   "name": "ghost3",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 2,
+   "x": 0,
+   "y": 285
+  },
+  {
+   "name": "ghost4",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 3,
+   "x": 128,
+   "y": 285
+  },
+  {
+   "name": "ghost_frightened",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 4,
+   "x": 0,
+   "y": 313
+  },
+  {
+   "name": "ghost_flash",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 5,
+   "x": 128,
+   "y": 299
+  },
+  {
+   "name": "ghost_eyes",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = direction*2 + feet; directions 0 up,1 down,2 left,3 right; feet = (tick >> 1) & 1",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "ghost_set": 6,
+   "x": 0,
+   "y": 299
+  },
+  {
+   "name": "death",
+   "width": 272,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 17,
+   "frame_order": "frames in play order, 2 ticks each",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 0,
+   "y": 243
+  },
+  {
+   "name": "fruit",
+   "width": 128,
+   "height": 14,
+   "frame_width": 16,
+   "frame_height": 14,
+   "frames": 8,
+   "frame_order": "frame = fruit index 0..7 (also the level icons)",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 128,
+   "y": 223
+  },
+  {
+   "name": "fruit_points",
+   "width": 128,
+   "height": 20,
+   "frame_width": 16,
+   "frame_height": 20,
+   "frames": 8,
+   "frame_order": "frame = fruit index; text is rotated 90 degrees as in the original",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 0,
+   "y": 223
+  },
+  {
+   "name": "ghost_points",
+   "width": 64,
+   "height": 8,
+   "frame_width": 16,
+   "frame_height": 8,
+   "frames": 4,
+   "frame_order": "frame = 0..3 for 200, 400, 800, 1600",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 128,
+   "y": 321
+  },
+  {
+   "name": "digits",
+   "width": 88,
+   "height": 8,
+   "frame_width": 8,
+   "frame_height": 8,
+   "frames": 11,
+   "frame_order": "frame = digit 0..9; frame 10 is blank",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 128,
+   "y": 313
+  },
+  {
+   "name": "maze_tiles",
+   "width": 24,
+   "height": 8,
+   "frame_width": 8,
+   "frame_height": 8,
+   "frames": 3,
+   "frame_order": "frame 0 dot, 1 power pellet (visible), 2 power pellet (blink-off frame, blank)",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "x": 248,
+   "y": 47
+  },
+  {
+   "name": "background",
+   "width": 248,
+   "height": 200,
+   "frame_width": 248,
+   "frame_height": 200,
+   "frames": 1,
+   "frame_order": "single picture, draw at (52, 0); opaque",
+   "transparent_index": null,
+   "palette": "cga0",
+   "draw_xy": [
+    52,
+    0
+   ],
+   "x": 0,
+   "y": 0
+  },
+  {
+   "name": "logo",
+   "width": 173,
+   "height": 23,
+   "frame_width": 173,
+   "frame_height": 23,
+   "frames": 1,
+   "frame_order": "single picture; opaque",
+   "transparent_index": null,
+   "palette": "cga0",
+   "original_xy": [
+    67,
+    8
+   ],
+   "piece_start_xy": [
+    [
+     64,
+     8
+    ],
+    [
+     92,
+     8
+    ],
+    [
+     128,
+     8
+    ],
+    [
+     148,
+     8
+    ],
+    [
+     188,
+     8
+    ],
+    [
+     216,
+     8
+    ]
+   ],
+   "x": 0,
+   "y": 200
+  },
+  {
+   "name": "text_score",
+   "width": 39,
+   "height": 7,
+   "frame_width": 39,
+   "frame_height": 7,
+   "frames": 1,
+   "frame_order": "single image",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "screen_xy": [
+    8,
+    8
+   ],
+   "x": 228,
+   "y": 200
+  },
+  {
+   "name": "text_todays_high_score",
+   "width": 50,
+   "height": 23,
+   "frame_width": 50,
+   "frame_height": 23,
+   "frames": 1,
+   "frame_order": "single image",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "screen_xy": [
+    0,
+    40
+   ],
+   "x": 176,
+   "y": 200
+  },
+  {
+   "name": "text_zero",
+   "width": 7,
+   "height": 7,
+   "frame_width": 7,
+   "frame_height": 7,
+   "frames": 1,
+   "frame_order": "single image",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "screen_xy": [
+    40,
+    16
+   ],
+   "x": 256,
+   "y": 14
+  },
+  {
+   "name": "text_ready",
+   "width": 7,
+   "height": 47,
+   "frame_width": 7,
+   "frame_height": 47,
+   "frames": 1,
+   "frame_order": "single image",
+   "transparent_index": 0,
+   "palette": "cga0",
+   "screen_xy": [
+    156,
+    76
+   ],
+   "x": 248,
+   "y": 0
+  }
+ ]
+}

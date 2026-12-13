@@ -1,0 +1,80 @@
+// PC-Man Win resources. Plain ASCII on purpose (no code page issues).
+// Layout adapted from the Visual Studio starter; changes: New Game is the default button, the
+// seed label reads "Starting random seed:", and an Info button id of its own (IDC_INFO).
+#include "resource.h"
+#include <windows.h>
+#include <winver.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+// Icon with the lowest id first so it is the application icon.
+IDI_PCMANWIN            ICON                    "pcman-win.ico"
+
+IDB_BANNER              BITMAP                  "banner.bmp"
+
+IDD_MAIN_DIALOG DIALOGEX 0, 0, 201, 201
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "PC-Man Win"
+FONT 9, "Fixedsys", 400, 0, 0x0
+BEGIN
+    DEFPUSHBUTTON   "New Game", IDC_NEWGAME, 7, 180, 50, 14
+    PUSHBUTTON      "Options", IDC_OPTIONS, 76, 180, 50, 14
+    PUSHBUTTON      "Info", IDC_INFO, 144, 180, 50, 14
+    CONTROL         "", IDC_LISTVIEW, "SysListView32", LVS_REPORT | LVS_SINGLESEL | LVS_ALIGNLEFT | WS_BORDER | WS_TABSTOP, 7, 58, 187, 95
+    CONTROL         IDB_BANNER, IDC_STATIC_IMAGE, "Static", SS_BITMAP | SS_CENTERIMAGE | SS_REALSIZEIMAGE, 7, 7, 187, 42
+    LTEXT           "Starting random seed:", IDC_STATIC, 7, 162, 92, 12
+    EDITTEXT        IDC_RAND_SEED, 102, 161, 44, 12, ES_AUTOHSCROLL | ES_NUMBER, WS_EX_STATICEDGE
+END
+
+IDD_NAME_DIALOG DIALOGEX 0, 0, 200, 70
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "High score"
+FONT 9, "Fixedsys", 400, 0, 0x0
+BEGIN
+    LTEXT           "Your score is in the top 8. Your name:", IDC_STATIC, 7, 8, 186, 10
+    EDITTEXT        IDC_NAME, 7, 24, 186, 13, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 75, 47, 50, 14
+END
+
+IDD_OPTIONS_DIALOG DIALOGEX 0, 0, 200, 96
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Options"
+FONT 9, "Fixedsys", 400, 0, 0x0
+BEGIN
+    GROUPBOX        "Display scale (applies to the next game)", IDC_STATIC, 7, 6, 186, 62
+    AUTORADIOBUTTON "1x  (320 x 200)", IDC_SCALE1, 16, 18, 120, 10, WS_GROUP | WS_TABSTOP
+    AUTORADIOBUTTON "2x  (640 x 400)", IDC_SCALE2, 16, 29, 120, 10
+    AUTORADIOBUTTON "3x  (960 x 600)", IDC_SCALE3, 16, 40, 120, 10
+    AUTORADIOBUTTON "4x  (1280 x 800)", IDC_SCALE4, 16, 51, 120, 10
+    DEFPUSHBUTTON   "OK", IDOK, 36, 76, 50, 14, WS_GROUP
+    PUSHBUTTON      "Cancel", IDCANCEL, 114, 76, 50, 14
+END
+
+// Version 1.0
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Comments", "A port of PCMANV2.COM (1982) by Greg Kuperberg"
+            VALUE "FileDescription", "PC-Man Win"
+            VALUE "FileVersion", "1.0"
+            VALUE "InternalName", "pcmanwin"
+            VALUE "OriginalFilename", "pcmanwin.exe"
+            VALUE "ProductName", "PC-Man Win"
+            VALUE "ProductVersion", "1.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

@@ -1,0 +1,445 @@
+{
+ "format": {
+  "pit_clock_hz": 1193182,
+  "tick_rate_hz": 18.206512451171875,
+  "description": "Each sound is a list of PIT channel-2 divisors, one per step. Frequency = pit_clock_hz / divisor; a divisor of 2 means silence (inaudible). A step lasts step_ticks ticks (1 tick = 1/tick_rate_hz s) or step_ms milliseconds. The tone is a square wave.",
+  "waka_cycle": [
+   5000,
+   2,
+   6000,
+   2,
+   7500,
+   2,
+   10000,
+   2
+  ],
+  "dot_naming": "dot_<start>_<length>: start = index into waka_cycle of the FIRST tone played, length = 2 or 3 ticks. The original's handler increments its counter (ds:3282) first and then plays that entry, so for a dot whose first active tick finds the counter at c, start = (c + 1) & 7."
+ },
+ "sounds": {
+  "start_tune": {
+   "description": "137 notes, one per tick (the original intro jingle)",
+   "divisors": [
+    852,
+    852,
+    2,
+    2,
+    903,
+    903,
+    2,
+    2,
+    957,
+    957,
+    903,
+    903,
+    957,
+    957,
+    1013,
+    1013,
+    1074,
+    1074,
+    2,
+    2,
+    1138,
+    1138,
+    2,
+    2,
+    1205,
+    1205,
+    1205,
+    1205,
+    1138,
+    1138,
+    1138,
+    1138,
+    1013,
+    1013,
+    2,
+    2,
+    1074,
+    1074,
+    2,
+    2,
+    1138,
+    1138,
+    1074,
+    1074,
+    1138,
+    1138,
+    1205,
+    1205,
+    1277,
+    1277,
+    2,
+    2,
+    1353,
+    1353,
+    2,
+    2,
+    1433,
+    1433,
+    1433,
+    1433,
+    1353,
+    1353,
+    1353,
+    1353,
+    1138,
+    1138,
+    2,
+    2,
+    1518,
+    2,
+    1518,
+    2,
+    1609,
+    1609,
+    1609,
+    1609,
+    1518,
+    1518,
+    1518,
+    1518,
+    1138,
+    1138,
+    2,
+    2,
+    1518,
+    2,
+    1518,
+    2,
+    1609,
+    1609,
+    1609,
+    1609,
+    1518,
+    1518,
+    1518,
+    1518,
+    1806,
+    1806,
+    1704,
+    1704,
+    1609,
+    1609,
+    1518,
+    1518,
+    1433,
+    1433,
+    1353,
+    1353,
+    1277,
+    1277,
+    1205,
+    1205,
+    1138,
+    1138,
+    2,
+    2,
+    1074,
+    1074,
+    2,
+    2,
+    1013,
+    1013,
+    2,
+    2,
+    903,
+    903,
+    2,
+    2,
+    852,
+    852,
+    852,
+    852,
+    852,
+    852,
+    852,
+    852,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "death": {
+   "description": "34 notes, two per death-animation frame (17 frames), one note per tick. The last four words are shared with the ghost-house table in the original.",
+   "divisors": [
+    2,
+    2,
+    2275,
+    2600,
+    3033,
+    3413,
+    4550,
+    3033,
+    3413,
+    3900,
+    4550,
+    5119,
+    6825,
+    4550,
+    5119,
+    5850,
+    6825,
+    7678,
+    10238,
+    6825,
+    7678,
+    8775,
+    10238,
+    11517,
+    15356,
+    10238,
+    2,
+    1520,
+    1014,
+    2,
+    1520,
+    1014,
+    2,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "pellet": {
+   "description": "power pellet: 25 ticks, pitch rising",
+   "divisors": [
+    5400,
+    4952,
+    4541,
+    4164,
+    3818,
+    3501,
+    3211,
+    2944,
+    2700,
+    2476,
+    2270,
+    2082,
+    1909,
+    1751,
+    1605,
+    1472,
+    1350,
+    1238,
+    1135,
+    1041,
+    955,
+    875,
+    803,
+    736,
+    675
+   ],
+   "step_ticks": 1
+  },
+  "fruit": {
+   "description": "fruit eaten: 9 ticks",
+   "divisors": [
+    400,
+    436,
+    480,
+    533,
+    600,
+    533,
+    480,
+    436,
+    400
+   ],
+   "step_ticks": 1
+  },
+  "extra_life": {
+   "description": "extra life: 24 ticks, 12 blips of divisor 400 alternating with silence",
+   "divisors": [
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2,
+    400,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "eat_ghost": {
+   "description": "ghost eaten: 24 notes timed by a busy loop (about 0.47 s on an XT). The original sets silence first and leaves the last note sounding until the next tick.",
+   "divisors": [
+    1770,
+    3540,
+    1566,
+    3133,
+    1386,
+    2772,
+    1227,
+    2453,
+    1086,
+    2171,
+    961,
+    1921,
+    850,
+    1700,
+    752,
+    1505,
+    666,
+    1332,
+    589,
+    1178,
+    521,
+    1043,
+    461,
+    923
+   ],
+   "step_ms": 19.7
+  },
+  "dot_0_2": {
+   "description": "dot eaten; cycle position 0, 2 ticks",
+   "divisors": [
+    5000,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_0_3": {
+   "description": "dot eaten; cycle position 0, 3 ticks",
+   "divisors": [
+    5000,
+    2,
+    6000
+   ],
+   "step_ticks": 1
+  },
+  "dot_1_2": {
+   "description": "dot eaten; cycle position 1, 2 ticks",
+   "divisors": [
+    2,
+    6000
+   ],
+   "step_ticks": 1
+  },
+  "dot_1_3": {
+   "description": "dot eaten; cycle position 1, 3 ticks",
+   "divisors": [
+    2,
+    6000,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_2_2": {
+   "description": "dot eaten; cycle position 2, 2 ticks",
+   "divisors": [
+    6000,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_2_3": {
+   "description": "dot eaten; cycle position 2, 3 ticks",
+   "divisors": [
+    6000,
+    2,
+    7500
+   ],
+   "step_ticks": 1
+  },
+  "dot_3_2": {
+   "description": "dot eaten; cycle position 3, 2 ticks",
+   "divisors": [
+    2,
+    7500
+   ],
+   "step_ticks": 1
+  },
+  "dot_3_3": {
+   "description": "dot eaten; cycle position 3, 3 ticks",
+   "divisors": [
+    2,
+    7500,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_4_2": {
+   "description": "dot eaten; cycle position 4, 2 ticks",
+   "divisors": [
+    7500,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_4_3": {
+   "description": "dot eaten; cycle position 4, 3 ticks",
+   "divisors": [
+    7500,
+    2,
+    10000
+   ],
+   "step_ticks": 1
+  },
+  "dot_5_2": {
+   "description": "dot eaten; cycle position 5, 2 ticks",
+   "divisors": [
+    2,
+    10000
+   ],
+   "step_ticks": 1
+  },
+  "dot_5_3": {
+   "description": "dot eaten; cycle position 5, 3 ticks",
+   "divisors": [
+    2,
+    10000,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_6_2": {
+   "description": "dot eaten; cycle position 6, 2 ticks",
+   "divisors": [
+    10000,
+    2
+   ],
+   "step_ticks": 1
+  },
+  "dot_6_3": {
+   "description": "dot eaten; cycle position 6, 3 ticks",
+   "divisors": [
+    10000,
+    2,
+    5000
+   ],
+   "step_ticks": 1
+  },
+  "dot_7_2": {
+   "description": "dot eaten; cycle position 7, 2 ticks",
+   "divisors": [
+    2,
+    5000
+   ],
+   "step_ticks": 1
+  },
+  "dot_7_3": {
+   "description": "dot eaten; cycle position 7, 3 ticks",
+   "divisors": [
+    2,
+    5000,
+    2
+   ],
+   "step_ticks": 1
+  }
+ }
+}

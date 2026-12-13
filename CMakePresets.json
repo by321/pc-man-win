@@ -1,0 +1,35 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": { "major": 3, "minor": 20, "patch": 0 },
+  "configurePresets": [
+    {
+      "name": "win-x64-base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "architecture": { "value": "x64", "strategy": "external" },
+      "toolset": { "value": "host=x64", "strategy": "external" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "win-x64-debug",
+      "displayName": "Windows x64 Debug",
+      "inherits": "win-x64-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "win-x64-release",
+      "displayName": "Windows x64 Release (optimize for speed)",
+      "inherits": "win-x64-base",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "win-x64-debug", "configurePreset": "win-x64-debug" },
+    { "name": "win-x64-release", "configurePreset": "win-x64-release" }
+  ],
+  "testPresets": [
+    { "name": "win-x64-debug", "configurePreset": "win-x64-debug", "output": { "outputOnFailure": true } },
+    { "name": "win-x64-release", "configurePreset": "win-x64-release", "output": { "outputOnFailure": true } }
+  ]
+}
